@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Visual Task Timer",
+  "version": "1.0",
+  "description": "A floating circular timer for planned tasks.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "exclude_matches": [
+        "file://*/*"
+      ]
+    }
+  ]
+}

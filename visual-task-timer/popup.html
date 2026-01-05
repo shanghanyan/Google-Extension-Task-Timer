@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Timer Setup</title>
+    <!-- 
+        External scripts (like Tailwind CDN) are forbidden by CSP.
+        Using only internal CSS for the small popup interface.
+    -->
+    <style>
+        /* Custom styles for the extension popup */
+        body {
+            width: 300px;
+            padding: 1rem;
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb; /* bg-gray-50 */
+        }
+        textarea {
+            resize: none;
+            height: 150px;
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #d1d5db; /* border-gray-300 */
+            border-radius: 0.5rem; /* rounded-lg */
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+            font-size: 0.875rem; /* text-sm */
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #4f46e5; /* focus:border-indigo-500 */
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.5); /* focus:ring-indigo-500 */
+        }
+        .message-box {
+            padding: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+            border-radius: 0.5rem;
+        }
+        .hidden { display: none; }
+        .bg-green-100 { background-color: #d1fae5; }
+        .text-green-800 { color: #065f46; }
+        .bg-red-100 { background-color: #fee2e2; }
+        .text-red-800 { color: #991b1b; }
+
+        .start-button {
+            margin-top: 1rem;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border: 1px solid transparent;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #ffffff;
+            background-color: #4f46e5; /* bg-indigo-600 */
+            transition: background-color 150ms ease-in-out;
+            cursor: pointer;
+        }
+        .start-button:hover {
+            background-color: #4338ca; /* hover:bg-indigo-700 */
+        }
+        .start-button:focus {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #6366f1; /* focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 */
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="color:#4f46e5; font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem;">Set Your Tasks</h1>
+
+    <div id="message" class="hidden message-box" role="alert"></div>
+
+    <label for="tasks" style="display: block; font-size: 0.875rem; font-weight: 500; color: #374151; margin-bottom: 0.5rem;">
+        Enter tasks (Name, Minutes per line):
+    </label>
+    <textarea id="tasks" rows="6" placeholder="e.g.,&#10;Deep Work, 45&#10;Email Review, 15&#10;Break, 5"></textarea>
+
+    <button id="start-timer" class="start-button">
+        Start Timer on Current Page
+    </button>
+
+    <!-- Script logic moved to external file to comply with CSP -->
+    <script src="popup.js"></script> 
+</body>
+</html>
